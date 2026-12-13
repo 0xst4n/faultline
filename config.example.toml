@@ -1,0 +1,39 @@
+# faultline configuration. Copy to ~/.faultline/config.toml (or run `faultline --init`).
+
+[llm]
+base_url = "http://127.0.0.1:8080/v1"
+model = "your-primary-model"
+fast_model = ""                  # optional faster/cheaper model for semantic dedupe & repair
+api_key = ""
+context_window = 131072
+max_output_tokens = 16384
+temperature = 0.2
+timeout_secs = 600
+# [llm.headers]
+# "x-opencode-session" = "{session_id}"
+
+[audit]
+concurrency = 4
+max_tokens = 0                   # 0 = unlimited
+include_tests = false
+min_severity = "low"             # critical | high | medium | low
+
+# Sink-First Backward Slicing Engine
+slice_depth = 5
+max_sinks_per_dossier = 8
+max_sink_dossiers = 60
+dossier_max_tokens = 18000
+
+# Invariant-First Matrix Engine
+enable_invariants = true
+max_invariants = 20
+
+# Adversarial Courtroom Verification (Prosecutor vs Defender -> Judge)
+enable_courtroom = true
+courtroom_low = false
+verify_turns = 10
+hunt_turns = 12
+
+# Post-Courtroom Variant Sweeper & Attack-Chain Synthesis
+variant_cap = 6
+enable_chaining = true

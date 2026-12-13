@@ -1,0 +1,27 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Runtime outputs & secrets
+*.db
+*.db-journal
+*.db-wal
+*.log
+.env
+.env.*
+config.toml
+faultline-output/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
